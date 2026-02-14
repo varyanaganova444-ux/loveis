@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: url("background.jpg") center 20%/cover no-repeat fixed;
+    font-family:Arial;
+    text-align:center;
+}
+
+/* стартовый экран */
+.startScreen{
+    position:fixed;
+    inset:0;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    cursor:pointer;
+    transition:opacity .8s;
+}
+
+.startText{
+    color:white;
+    font-size:28px;
+    letter-spacing:2px;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{opacity:.4}
+    50%{opacity:1}
+}
+
+
+.boxArea{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    /* ВОТ ТУТ ВРУЧНУЮ ДВИГАЕШЬ */
+    transform: translate(370px, 0px);
+}
+
+/* коробка */
+.box{
+    width:260px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.box:hover{
+    transform:scale(1.05);
+}
+
+/* подпись */
+.hint{
+    margin-top:18px;
+    font-size:18px;
+    color:#555;
+}
+
+/* сообщение */
+.message{
+    max-width:320px;
+    font-size:20px;
+    line-height:1.4;
+    background:white;
+    padding:18px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    display:none;
+}
+
+/* жвачки */
+.gum{
+    position:absolute;
+    width:120px;
+    animation:fall 1.2s linear forwards;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-200px) rotate(-10deg); opacity:0;}
+    to{ transform:translateY(200px) rotate(10deg); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" class="startScreen" onclick="openGift()">
+    <div class="startText">
+        нажми чтобы открыть подарок
+    </div>
+</div>
+
+
+
+<div class="boxArea">
+  <img id="box" class="box" src="images/box.png" onclick="clickBox()">
+  <div id="hint" class="hint">нажми на коробку</div>
+</div>
+
+
+<div id="msg" class="message">
+book ljubavi <br><br>
+так как мы будем много целоваться,<br>
+возьми жвачку volim teee
+</div>
+
+<script>
+let stage = 0;
+
+const gums = Array.from({length:74}, (_,i)=>`images/gum${i+1}.jpg`);
+
+
+function clickBox(){
+
+    // 1 клик — сообщение
+    if(stage === 0){
+        document.getElementById("msg").style.display="block";
+        document.getElementById("hint").innerText="нажми ещё";
+        stage=1;
+        return;
+    }
+
+    // 2+ клики — падают жвачки
+    dropGum();
+}
+
+function dropGum(){
+    const img=document.createElement("img");
+    img.src=gums[Math.floor(Math.random()*gums.length)];
+    img.className="gum";
+
+    img.style.left=Math.random()*80+"vw";
+    img.style.top="0px";
+
+    document.body.appendChild(img);
+
+    setTimeout(()=>img.remove(),8000);
+}
+
+function openGift(){
+    const s=document.getElementById("startScreen");
+    s.style.opacity="0";
+    setTimeout(()=>s.remove(),800);
+}
+
+
+
+</script>
+
+</body>
+</html>
